@@ -1,0 +1,228 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(200px, 280px) 1fr;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  min-height: 60vh;
+  align-items: stretch;
+}
+
+.sidebar {
+  background: rgba(20, 20, 26, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.75rem;
+  padding: 1.15rem 1rem;
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+}
+
+.sideTitle {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  color: #999;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr auto;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.55rem;
+  border-radius: 0.4rem;
+  font-family: var(--font-body);
+  color: #bbb;
+  border: 1px solid transparent;
+}
+
+.active {
+  background: rgba(225, 6, 0, 0.18);
+  border-color: rgba(225, 6, 0, 0.45);
+  color: #fff;
+}
+
+.itemDone {
+  opacity: 0.55;
+  text-decoration: line-through;
+}
+
+.itemSkipped {
+  opacity: 0.45;
+}
+
+.itemPos {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #888;
+}
+
+.active .itemPos {
+  color: #f0d060;
+}
+
+.itemName {
+  font-weight: 700;
+  font-size: 1rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.itemMark {
+  color: #8aeb9a;
+  font-weight: 800;
+}
+
+.progress {
+  margin: 1rem 0 0;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #aaa;
+  text-transform: uppercase;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  background: linear-gradient(
+    160deg,
+    rgba(40, 40, 50, 0.7) 0%,
+    rgba(16, 16, 20, 0.9) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.85rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.nowLabel {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(0.85rem, 2vw, 1.1rem);
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  color: #e10600;
+}
+
+.position {
+  margin: 0.75rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  font-weight: 800;
+  color: #f0d060;
+  letter-spacing: 0.08em;
+}
+
+.driverName {
+  margin: 0.35rem 0 2rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 10vw, 5.5rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #fff;
+  line-height: 1.05;
+  text-shadow: 0 4px 40px rgba(0, 0, 0, 0.5);
+  word-break: break-word;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.primary,
+.secondary {
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 0.45rem;
+  cursor: pointer;
+  border: none;
+}
+
+.primary {
+  padding: 1rem 2rem;
+  font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+  color: #fff;
+  background: linear-gradient(180deg, #ff2a22, #e10600);
+  box-shadow: 0 4px 24px rgba(225, 6, 0, 0.35);
+}
+
+.secondary {
+  padding: 0.85rem 1.25rem;
+  font-size: 0.9rem;
+  color: #eee;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.primary:hover,
+.primary:focus-visible,
+.secondary:hover,
+.secondary:focus-visible,
+.exit:hover,
+.exit:focus-visible {
+  outline: 2px solid #f0d060;
+  outline-offset: 3px;
+}
+
+.exit {
+  margin-top: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #999;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 0.35rem;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .sidebar {
+    order: 2;
+  }
+
+  .stage {
+    order: 1;
+    min-height: 45vh;
+  }
+
+  .list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.35rem;
+  }
+}

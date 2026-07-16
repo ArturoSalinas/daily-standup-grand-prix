@@ -1,0 +1,87 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 55vh;
+  padding: 2rem;
+  position: relative;
+}
+
+.flag {
+  width: min(320px, 80vw);
+  height: 120px;
+  margin-bottom: 1.75rem;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  border: 3px solid #fff;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+}
+
+.flagPattern {
+  width: 200%;
+  height: 100%;
+  background-image:
+    linear-gradient(45deg, #111 25%, transparent 25%),
+    linear-gradient(-45deg, #111 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #111 75%),
+    linear-gradient(-45deg, transparent 75%, #111 75%);
+  background-size: 40px 40px;
+  background-position: 0 0, 0 20px, 20px -20px, -20px 0;
+  background-color: #eee;
+  animation: flag-scroll 1.2s linear infinite;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #fff;
+}
+
+.subtitle {
+  margin: 0.75rem 0 2rem;
+  font-family: var(--font-body);
+  font-size: clamp(1.15rem, 3vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #f0d060;
+}
+
+.btn {
+  padding: 1rem 2.25rem;
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #1a1408;
+  background: linear-gradient(90deg, #f0d060, #c9a227);
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+@keyframes flag-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-40px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flagPattern {
+    animation: none;
+  }
+}
